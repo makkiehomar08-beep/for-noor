@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى نور ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff5f7;
+      --bg-bottom: #ffe3ea;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --secondary: #fb7185;
+      --text-main: #2b141b;
+      --text-soft: #6b3b49;
+      --shadow: 0 20px 50px rgba(225, 29, 72, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--primary);
+      opacity: 0;
+      animation: floatUp linear forwards;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.75) rotate(-8deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-108vh) scale(1.2) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe4e9;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-soft);
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 15px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .surprise-box {
+      display: none;
+      margin-top: 26px;
+      padding: 24px 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fff0f3 0%, #ffe6ec 100%);
+      border: 1px solid #fecdd6;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .surprise-box.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .love-declaration {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      animation: pulseLove 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseLove {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .extra-message {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-main);
+      font-weight: 600;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid #fda4b5;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+    }
+
+    .btn-secondary:hover {
+      background: #fff5f7;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .counter {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <span class="badge">مفاجأة صغيرة إلك ❤️</span>
+    <h1>نور، في شغلة صغيرة عملتها كرمالك</h1>
+    <p class="subtitle">
+      اكبسي على الزر لتشوفي شو مخبّالك جوات هالصفحة البسيطة.
+    </p>
+
+    <button type="button" class="btn btn-primary" id="openBtn">
+      اكبسي هون 💕
+    </button>
+
+    <section class="surprise-box" id="surpriseBox" aria-live="polite">
+      <div class="love-declaration">بحبك وبعشقك ❤️</div>
+      <p class="extra-message" id="extraMessage">
+        وجودك لحالو بيغيّر مزاج اليوم كلو وبيخليه أحلى.
+      </p>
+      <button type="button" class="btn btn-secondary" id="nextBtn">
+        كمان كلمة ✨
+      </button>
+      <div class="counter" id="counterText">الرسالة 1 من 5</div>
+    </section>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const surpriseBox = document.getElementById('surpriseBox');
+    const nextBtn = document.getElementById('nextBtn');
+    const extraMessage = document.getElementById('extraMessage');
+    const counterText = document.getElementById('counterText');
+    const heartsLayer = document.getElementById('heartsLayer');
+
+    const messages = [
+      'وجودك لحالو بيغيّر مزاج اليوم كلو وبيخليه أحلى.',
+      'أحلى تفاصيل الدنيا بتجمعها عيونك البنية وضحكتك.',
+      'مهما طال الوقت أو كثرت المشاغل، مكانك بقلبي ثابت ومختلف.',
+      'أبسط لحظة بتمر معك بتضل محفورة بالذاكرة كأنها أول مرة.',
+      'بحبك وبعشقك اليوم وبكرا وكل يوم جاي يا نور.'
+    ];
+
+    const heartSymbols = ['❤️', '💖', '💕', '💗', '💓'];
+    let currentIndex = 0;
+    let heartInterval = null;
+
+    function spawnHeart(sizeMin = 18, sizeMax = 30) {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 94 + '%';
+      heart.style.fontSize = (Math.random() * (sizeMax - sizeMin) + sizeMin) + 'px';
+      const duration = (Math.random() * 2.4 + 3.2).toFixed(2);
+      heart.style.animationDuration = duration + 's';
+      heartsLayer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, (parseFloat(duration) + 0.3) * 1000);
+    }
+
+    function burstHearts(count = 16) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => spawnHeart(20, 34), i * 70);
+      }
+    }
+
+    function updateMessage() {
+      extraMessage.style.opacity = '0';
+      setTimeout(() => {
+        extraMessage.textContent = messages[currentIndex];
+        counterText.textContent = `الرسالة ${currentIndex + 1} من ${messages.length}`;
+        extraMessage.style.opacity = '1';
+      }, 140);
+    }
+
+    openBtn.addEventListener('click', () => {
+      surpriseBox.classList.add('show');
+      openBtn.textContent = 'فتحت المفاجأة 💖';
+      burstHearts(18);
+
+      if (!heartInterval) {
+        heartInterval = setInterval(() => {
+          spawnHeart(16, 26);
+        }, 950);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % messages.length;
+      updateMessage();
+      burstHearts(8);
+    });
+  </script>
+</body>
+</html>
