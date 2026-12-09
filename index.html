@@ -11,7 +11,7 @@
     :root {
       --bg-top: #fff5f7;
       --bg-bottom: #ffe3ea;
-      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg: rgba(255, 255, 255, 0.89);
       --primary: #e11d48;
       --primary-hover: #be123c;
       --secondary: #fb7185;
@@ -78,12 +78,12 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.9);
       border-radius: 28px;
-      padding: 36px 26px;
+      padding: 36px 24px;
       text-align: center;
       box-shadow: var(--shadow);
       animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -112,9 +112,9 @@
     }
 
     h1 {
-      font-size: 1.75rem;
+      font-size: 1.72rem;
       font-weight: 800;
-      line-height: 1.4;
+      line-height: 1.45;
       margin-bottom: 12px;
       color: var(--text-main);
     }
@@ -123,7 +123,7 @@
       font-size: 1rem;
       line-height: 1.8;
       color: var(--text-soft);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .btn {
@@ -132,7 +132,7 @@
       border-radius: 18px;
       padding: 15px 22px;
       font-family: 'Cairo', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -179,10 +179,10 @@
     }
 
     .love-declaration {
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       font-weight: 800;
       color: var(--primary);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       animation: pulseLove 1.8s ease-in-out infinite;
     }
 
@@ -196,15 +196,16 @@
     }
 
     .extra-message {
-      font-size: 1.05rem;
-      line-height: 1.8;
+      font-size: 1.02rem;
+      line-height: 1.9;
       color: var(--text-main);
       font-weight: 600;
-      min-height: 56px;
+      min-height: 110px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 18px;
+      transition: opacity 0.15s ease;
     }
 
     .btn-secondary {
@@ -226,8 +227,22 @@
 
     .counter {
       margin-top: 12px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-soft);
+    }
+
+    .signature {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed #fda4b5;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--text-soft);
+    }
+
+    .signature strong {
+      color: var(--primary);
+      font-weight: 800;
     }
   </style>
 </head>
@@ -247,14 +262,16 @@
 
     <section class="surprise-box" id="surpriseBox" aria-live="polite">
       <div class="love-declaration">بحبك وبعشقك ❤️</div>
-      <p class="extra-message" id="extraMessage">
-        وجودك لحالو بيغيّر مزاج اليوم كلو وبيخليه أحلى.
-      </p>
+      <p class="extra-message" id="extraMessage"></p>
       <button type="button" class="btn btn-secondary" id="nextBtn">
         كمان كلمة ✨
       </button>
-      <div class="counter" id="counterText">الرسالة 1 من 5</div>
+      <div class="counter" id="counterText"></div>
     </section>
+
+    <footer class="signature">
+      بتوقيع حبيبك المهنكر الديكتاتور <strong>مصطفى</strong> 😂❤️
+    </footer>
   </main>
 
   <script>
@@ -266,16 +283,30 @@
     const heartsLayer = document.getElementById('heartsLayer');
 
     const messages = [
-      'وجودك لحالو بيغيّر مزاج اليوم كلو وبيخليه أحلى.',
-      'أحلى تفاصيل الدنيا بتجمعها عيونك البنية وضحكتك.',
-      'مهما طال الوقت أو كثرت المشاغل، مكانك بقلبي ثابت ومختلف.',
-      'أبسط لحظة بتمر معك بتضل محفورة بالذاكرة كأنها أول مرة.',
-      'بحبك وبعشقك اليوم وبكرا وكل يوم جاي يا نور.'
+      'شعرك الكيرلي الجذاب كل ما بتحركيه أو بينفلت على كتافك بياخد عقلي قبل عيني، طراوته ولمعته وريحته اللي بتعلق بمخيي وبتطمن روحي، كل خصلة فيه كأنها مرسومة من دهب لتزيدك أنوثة ودلال يا قلبي، وبس ألمسه بحس إني عم ألمس نعومة مافي غيرها عندك وبتعطيني راحة ما بلاقيها بمكان تاني.',
+      'عيونك البراقة، عيونك البنية اللي بس أتطلع فيهن بضيع وبنسى حالي، عيون فيها سحر ودفو وحنية بتحكي ألف قصة بلا ولا كلمة، كأنك ماعم تحكي بس أنا بفهم كل شي عم تحكيه، ونظراتك بتخلي قلبي يوقف ويرجع ينبض بقوة مو طبيعية وبحس حالي غرقان فيهن ومالي طالع أبداً.',
+      'حواجبك اللي مرسومين برقة وبيزيدوا وجهك وضوح وجمال طبيعي، كل حركة فيهن بتعبر عن مشاعرك وبتعطي لملامحك جاذبية خاصة بتشدني من أول نظرة.',
+      'أنفك الناعم المرتب اللي متناسق مع كل تفصيلة بوجهك بيعطي لملامحك رقة وحلاوة بتخليني أتأملك وأبتسم من كل قلبي لأنو كل خط بوجهك متناغم ومحبب لروحي يا عزيزتي سندريلا.',
+      'خدودك اللي بس يطلعوا أو يحمروا من الخجل أو الضحكة بيزيدوا جمالك أضعاف، نعومة خدودك ودفاهن بيخلوني حب أكلهن وحس إنو الدنيا كلها عم تضحكلي لما تضحكي.',
+      'تمك وشفايفك اللي هنن مصدر حنية وقرب ولذة، طراوتهن ولونهن وحتى ريقك اللي بيعطي للقرب طعم عسل ومميز، وكل ما بقرب منهن بحس إنو في شي عم يشدني إلك أكتر وبلاقي فيهن راحة ودفا بيخلوني أدوب فيكي يا قطة وأنسى كل هموم الدنيا.',
+      'رقبتك هالمنطقة اللي مليانة أنوثة ورقة، وبس قرب منها أو أتنفسها بحس إنو في سحر خاص عم يجمعنا وبتحسس قديش جسمك ناعم وحساس وبيشبه حنيتك.',
+      'صدرك هالمنطقة اللي بتجمع بين النعومة اللي فيكي والدفا والأنوثة، وشكلها وتفاصيلها لحالهن بيخلوا قلبي يرجف لما بقرب منو وبلمسو أو بمصو، مو مجرد فعل عابر بكون إحساس عميق بالحنية والقرب والأمان منك وبيخليني متمسك فيكي أكتر وبموت فيكي أكتر من اللحظة اللي قبلها.',
+      'بطنك وخصرك، نعومة بطنك وشكل خصرك اللي بيرسم أنوثتك، وكل ما بقرب منهن بحس بطيران الله وكيلك عزيزتي لهيك بكسر ضهرك وقت بوسك، شي بيخليني حبك أكتر وأتعلق فيكي أكتر.',
+      'حتى ريحة جسمك وعرقك الطبيعية بوقت كون قريب منك بالنسبة إلي مافي أطيب من هالريحة، ولو بيصرلي أستخجرها وأشربها لشربتها، هية جزء طبيعي من حقيقتك ووجودك وحضورك مامي وبتذكرني إنك إنسانة بتجننني وبتعطيني شعور حنية وأضعاف من الحب ومهما صار بتضل ريحتك ووجودك أقرب شي لقلبي.',
+      'إيديكي وأضافرك المرتبة، وإيديكي اللي لمستهن بتريح أعصابي وبتطمني، مسكة إيدك بتحسسني بالأمان وبتخليني حس إنو إيدي بإيدك هي أصح وأجمل مكان ممكن كون فيه.',
+      'رجليكي ونعومتهن وتفاصيلهن اللي بتكمل جمال جسمك من فوق لتحت، لأنو جمالك بالنسبة إلي مو مجزأ، إنتي كلك على بعضك لوحة متكاملة مافي متلها، وبتوصل معي لبوس إجرك قد مابحبك وبعشقك والله 🥹❤️.',
+      'ضحكتك لحالها بتكفي لتنسي الدنيا كلها شو فيها، وحتى لما تزعلي أو تعصبي بضل أشوفك أحلى وأغلى شي عندي.',
+      'صوتك وحكيك وقت تروقي وتفضفضيلي بيخلوني أهدى من جوا وكأنو كل شي عم يرجع لمكانه الطبيعي.',
+      'وجودك بحياتي مو مجرد صدفة عادية، إنتي النعمة اللي بشكر ربي عليها كل يوم وبتمناكي دايماً بقربي.',
+      'مهما تغيرت الظروف أو كترت الأيام، رح ضل أحبك وأدللِك وأغار عليكي بنفس اللهفة وأكتر.'
     ];
 
     const heartSymbols = ['❤️', '💖', '💕', '💗', '💓'];
     let currentIndex = 0;
     let heartInterval = null;
+
+    extraMessage.textContent = messages[0];
+    counterText.textContent = `الرسالة 1 من ${messages.length}`;
 
     function spawnHeart(sizeMin = 18, sizeMax = 30) {
       const heart = document.createElement('span');
